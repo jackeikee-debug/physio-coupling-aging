@@ -1,0 +1,269 @@
+metadata:
+  project: physio-coupling-aging
+  description: >
+    Biomarker-to-physiological-system mapping. Each biomarker can define
+    cycle-specific NHANES aliases because variable names differ across NHANES III
+    and Continuous NHANES cycles.
+  reference_group:
+    age_min: 20
+    age_max: 39
+    non_smoker: true
+    exclude_major_chronic_disease: true
+
+systems:
+  metabolic:
+    description: Glucose-insulin-lipid metabolism.
+    biomarkers:
+      glucose:
+        label: Fasting plasma glucose
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [G1P, SGP]
+          continuous: [LBXGLU, LBDGLUSI]
+      hba1c:
+        label: Glycated hemoglobin
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [GHP]
+          continuous: [LBXGH]
+      insulin:
+        label: Fasting insulin
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [G1PINS]
+          continuous: [LBXIN]
+      triglycerides:
+        label: Triglycerides
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [TGP, TRP]
+          continuous: [LBXTR, LBDTRSI]
+      total_cholesterol:
+        label: Total cholesterol
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [TCP]
+          continuous: [LBXTC, LBDTCSI]
+      hdl_cholesterol:
+        label: HDL cholesterol
+        transform: none
+        direction: lower_worse
+        nhanes_aliases:
+          nhanes3: [HDP]
+          continuous: [LBDHDD, LBDHDDSI]
+      ldl_cholesterol:
+        label: LDL cholesterol
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [LCP]
+          continuous: [LBDLDL, LBDLDLSI]
+
+  liver:
+    description: Hepatic injury, cholestasis, and synthetic function.
+    biomarkers:
+      alt:
+        label: Alanine aminotransferase
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [ATPSI]
+          continuous: [LBXSATSI]
+      ast:
+        label: Aspartate aminotransferase
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [ASPSI]
+          continuous: [LBXSASSI]
+      ggt:
+        label: Gamma-glutamyl transferase
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [GGT]
+          continuous: [LBXSGTSI]
+      alkaline_phosphatase:
+        label: Alkaline phosphatase
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [APPSI]
+          continuous: [LBXSAPSI]
+      total_bilirubin:
+        label: Total bilirubin
+        transform: log
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [TBP]
+          continuous: [LBXSTB, LBXSTBSI]
+      albumin:
+        label: Serum albumin
+        transform: none
+        direction: lower_worse
+        nhanes_aliases:
+          nhanes3: [AMP]
+          continuous: [LBXSAL, LBDSALSI]
+
+  kidney:
+    description: Renal filtration, nitrogen balance, and kidney injury markers.
+    biomarkers:
+      creatinine:
+        label: Serum creatinine
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [CEP]
+          continuous: [LBXSCR, LBDSCRSI]
+      blood_urea_nitrogen:
+        label: Blood urea nitrogen
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [BUP]
+          continuous: [LBXSBU, LBDSBUSI]
+      uric_acid:
+        label: Uric acid
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [UAP]
+          continuous: [LBXSUA, LBDSUASI]
+      egfr:
+        label: Estimated glomerular filtration rate
+        transform: none
+        direction: lower_worse
+        derived: true
+        nhanes_aliases:
+          nhanes3: [EGFR]
+          continuous: [EGFR]
+      urinary_albumin_creatinine_ratio:
+        label: Urinary albumin-creatinine ratio
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [UACR]
+          continuous: [URXUCR, URDACT]
+
+  immune:
+    description: Inflammatory and leukocyte profile.
+    biomarkers:
+      crp:
+        label: C-reactive protein
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [CRP]
+          continuous: [LBXCRP, LBXHSCRP]
+      white_blood_cell_count:
+        label: White blood cell count
+        transform: log
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [WCP]
+          continuous: [LBXWBCSI]
+      neutrophils:
+        label: Neutrophils
+        transform: none
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [GRPDIF, GRPPCNT]
+          continuous: [LBXNEPCT, LBXNE]
+      lymphocytes:
+        label: Lymphocytes
+        transform: none
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [LMPDIF, LMPPCNT, LYP]
+          continuous: [LBXLYPCT, LBXLY]
+      monocytes:
+        label: Monocytes
+        transform: none
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [MOPDIF, MOPPCNT, MOP]
+          continuous: [LBXMOPCT, LBXMO]
+
+  hematological:
+    description: Oxygen carrying capacity and platelet profile.
+    biomarkers:
+      hemoglobin:
+        label: Hemoglobin
+        transform: none
+        direction: lower_worse
+        nhanes_aliases:
+          nhanes3: [HGP]
+          continuous: [LBXHGB]
+      hematocrit:
+        label: Hematocrit
+        transform: none
+        direction: lower_worse
+        nhanes_aliases:
+          nhanes3: [HTP]
+          continuous: [LBXHCT]
+      red_blood_cell_count:
+        label: Red blood cell count
+        transform: none
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [RCP]
+          continuous: [LBXRBCSI]
+      platelet_count:
+        label: Platelet count
+        transform: log
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: [PLP]
+          continuous: [LBXPLTSI]
+      mean_corpuscular_volume:
+        label: Mean corpuscular volume
+        transform: none
+        direction: context_dependent
+        nhanes_aliases:
+          nhanes3: []
+          continuous: [LBXMCVSI]
+
+  cardiovascular:
+    description: Blood pressure and anthropometric cardiovascular risk.
+    biomarkers:
+      systolic_blood_pressure:
+        label: Systolic blood pressure
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [PEPMNK1R]
+          continuous: [BPXSY1, BPXSY2, BPXSY3, BPXSY4]
+      diastolic_blood_pressure:
+        label: Diastolic blood pressure
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [PEPMNK5R]
+          continuous: [BPXDI1, BPXDI2, BPXDI3, BPXDI4]
+      pulse_pressure:
+        label: Pulse pressure
+        transform: none
+        direction: higher_worse
+        derived: true
+        nhanes_aliases:
+          nhanes3: [PULSE_PRESSURE]
+          continuous: [PULSE_PRESSURE]
+      bmi:
+        label: Body mass index
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [BMPBMI]
+          continuous: [BMXBMI]
+      waist_circumference:
+        label: Waist circumference
+        transform: none
+        direction: higher_worse
+        nhanes_aliases:
+          nhanes3: [BMPWAIST]
+          continuous: [BMXWAIST]

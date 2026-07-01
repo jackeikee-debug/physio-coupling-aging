@@ -1,0 +1,46 @@
+# Data and generated outputs
+data/raw/
+data/interim/
+data/processed/
+data/external/
+results/tables/
+results/figures/
+results/models/
+results/logs/
+
+# Manuscripts, submission packages, and generated outputs are not committed
+docs/
+notebooks/
+submission/
+docs/manuscript*.md
+docs/figure_legends.md
+docs/table_footnotes.md
+docs/reference_library.md
+docs/literature_boundary.md
+docs/submission_readiness_checklist.md
+results/reports/
+scripts/*manuscript*.py
+scripts/build_*submission_docs.py
+src/physio_coupling/manuscript.py
+tests/test_manuscript.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
+.venv/
+env/
+venv/
+.r-lib/
+
+# Notebooks
+.ipynb_checkpoints/

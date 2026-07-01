@@ -1,0 +1,229 @@
+datasets:
+  nhanes3:
+    description: NHANES III 1988-1994 discovery cohort with linked mortality.
+    raw_dir: data/raw/nhanes3
+    files:
+      - name: adult_questionnaire
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/adult.dat
+        path: adult.dat
+        type: nhanes3_fixed_width_dat
+      - name: adult_questionnaire_sas
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/adult.sas
+        path: adult.sas
+        type: sas_input
+      - name: laboratory
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/lab.dat
+        path: lab.dat
+        type: nhanes3_fixed_width_dat
+      - name: laboratory_sas
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/lab.sas
+        path: lab.sas
+        type: sas_input
+      - name: examination
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/exam.dat
+        path: exam.dat
+        type: nhanes3_fixed_width_dat
+      - name: examination_sas
+        url: https://wwwn.cdc.gov/nchs/data/nhanes3/1a/exam.sas
+        path: exam.sas
+        type: sas_input
+      - name: linked_mortality_2019
+        url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_III_MORT_2019_PUBLIC.dat
+        path: NHANES_III_MORT_2019_PUBLIC.dat
+        type: mortality_dat
+  continuous_1999_2000:
+    description: Continuous NHANES 1999-2000 starter cohort for first-pass inventory.
+    raw_dir: data/raw/continuous/1999-2000
+    files:
+      - name: demographics
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DEMO.xpt
+        path: DEMO.XPT
+        type: xpt
+      - name: blood_pressure
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPX.xpt
+        path: BPX.XPT
+        type: xpt
+      - name: body_measures
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BMX.xpt
+        path: BMX.XPT
+        type: xpt
+      - name: smoking_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/SMQ.xpt
+        path: SMQ.XPT
+        type: xpt
+      - name: diabetes_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/DIQ.xpt
+        path: DIQ.XPT
+        type: xpt
+      - name: blood_pressure_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/BPQ.xpt
+        path: BPQ.XPT
+        type: xpt
+      - name: medical_conditions_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/MCQ.xpt
+        path: MCQ.XPT
+        type: xpt
+      - name: kidney_conditions_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/KIQ.xpt
+        path: KIQ.XPT
+        type: xpt
+      - name: biochemistry_profile
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB18.xpt
+        path: LAB18.XPT
+        type: xpt
+      - name: cholesterol_hdl
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB13.xpt
+        path: LAB13.XPT
+        type: xpt
+      - name: cbc
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/LAB25.xpt
+        path: LAB25.XPT
+        type: xpt
+      - name: linked_mortality_2019
+        url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_1999_2000_MORT_2019_PUBLIC.dat
+        path: NHANES_1999_2000_MORT_2019_PUBLIC.dat
+        type: mortality_dat
+  continuous_2001_2002:
+    description: Continuous NHANES 2001-2002 validation cohort.
+    raw_dir: data/raw/continuous/2001-2002
+    files:
+      - name: demographics
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DEMO_B.xpt
+        path: DEMO_B.XPT
+        type: xpt
+      - name: blood_pressure
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BPX_B.xpt
+        path: BPX_B.XPT
+        type: xpt
+      - name: body_measures
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BMX_B.xpt
+        path: BMX_B.XPT
+        type: xpt
+      - name: smoking_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/SMQ_B.xpt
+        path: SMQ_B.XPT
+        type: xpt
+      - name: diabetes_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/DIQ_B.xpt
+        path: DIQ_B.XPT
+        type: xpt
+      - name: blood_pressure_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/BPQ_B.xpt
+        path: BPQ_B.XPT
+        type: xpt
+      - name: medical_conditions_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/MCQ_B.xpt
+        path: MCQ_B.XPT
+        type: xpt
+      - name: biochemistry_profile
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L40_B.xpt
+        path: L40_B.XPT
+        type: xpt
+      - name: cholesterol_hdl
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L13_B.xpt
+        path: L13_B.XPT
+        type: xpt
+      - name: cbc
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/L25_B.xpt
+        path: L25_B.XPT
+        type: xpt
+      - name: linked_mortality_2019
+        url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2001_2002_MORT_2019_PUBLIC.dat
+        path: NHANES_2001_2002_MORT_2019_PUBLIC.dat
+        type: mortality_dat
+  continuous_2003_2004:
+    description: Continuous NHANES 2003-2004 validation cohort.
+    raw_dir: data/raw/continuous/2003-2004
+    files:
+      - name: demographics
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DEMO_C.xpt
+        path: DEMO_C.XPT
+        type: xpt
+      - name: blood_pressure
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BPX_C.xpt
+        path: BPX_C.XPT
+        type: xpt
+      - name: body_measures
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BMX_C.xpt
+        path: BMX_C.XPT
+        type: xpt
+      - name: smoking_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/SMQ_C.xpt
+        path: SMQ_C.XPT
+        type: xpt
+      - name: diabetes_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/DIQ_C.xpt
+        path: DIQ_C.XPT
+        type: xpt
+      - name: blood_pressure_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/BPQ_C.xpt
+        path: BPQ_C.XPT
+        type: xpt
+      - name: medical_conditions_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/MCQ_C.xpt
+        path: MCQ_C.XPT
+        type: xpt
+      - name: biochemistry_profile
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L40_C.xpt
+        path: L40_C.XPT
+        type: xpt
+      - name: cholesterol_hdl
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L13_C.xpt
+        path: L13_C.XPT
+        type: xpt
+      - name: cbc
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2003/DataFiles/L25_C.xpt
+        path: L25_C.XPT
+        type: xpt
+      - name: linked_mortality_2019
+        url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2003_2004_MORT_2019_PUBLIC.dat
+        path: NHANES_2003_2004_MORT_2019_PUBLIC.dat
+        type: mortality_dat
+  continuous_2005_2006:
+    description: Continuous NHANES 2005-2006 validation cohort.
+    raw_dir: data/raw/continuous/2005-2006
+    files:
+      - name: demographics
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.xpt
+        path: DEMO_D.XPT
+        type: xpt
+      - name: blood_pressure
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BPX_D.xpt
+        path: BPX_D.XPT
+        type: xpt
+      - name: body_measures
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.xpt
+        path: BMX_D.XPT
+        type: xpt
+      - name: smoking_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/SMQ_D.xpt
+        path: SMQ_D.XPT
+        type: xpt
+      - name: diabetes_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DIQ_D.xpt
+        path: DIQ_D.XPT
+        type: xpt
+      - name: blood_pressure_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BPQ_D.xpt
+        path: BPQ_D.XPT
+        type: xpt
+      - name: medical_conditions_questionnaire
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/MCQ_D.xpt
+        path: MCQ_D.XPT
+        type: xpt
+      - name: biochemistry_profile
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BIOPRO_D.xpt
+        path: BIOPRO_D.XPT
+        type: xpt
+      - name: cholesterol_hdl
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HDL_D.xpt
+        path: HDL_D.XPT
+        type: xpt
+      - name: cbc
+        url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.xpt
+        path: CBC_D.XPT
+        type: xpt
+      - name: linked_mortality_2019
+        url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2005_2006_MORT_2019_PUBLIC.dat
+        path: NHANES_2005_2006_MORT_2019_PUBLIC.dat
+        type: mortality_dat

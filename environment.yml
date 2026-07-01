@@ -1,0 +1,25 @@
+name: physio-coupling-aging
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - networkx
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - pyreadstat
+  - lifelines
+  - jupyterlab
+  - ipykernel
+  - pytest
+  - pytest-cov
+  - ruff
+  - mypy
+  - pip:
+      - tableone

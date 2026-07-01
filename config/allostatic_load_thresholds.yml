@@ -1,0 +1,68 @@
+metadata:
+  description: >
+    First-pass clinical-cutpoint allostatic load comparator. This intentionally
+    focuses on cardiometabolic cutpoints with widely used clinical thresholds.
+  sex_coding:
+    "1": male
+    "2": female
+  notes:
+    - Waist, triglycerides, HDL, blood pressure, and fasting glucose follow common metabolic-syndrome cutpoints.
+    - Total cholesterol follows the conventional high cholesterol cutpoint of 240 mg/dL.
+    - BMI follows the conventional obesity cutpoint of 30 kg/m2.
+
+components:
+  - name: waist_circumference
+    combine: any
+    rules:
+      - column: waist_circumference
+        direction: higher_worse
+        threshold_by_sex:
+          "1": 102
+          "2": 88
+
+  - name: triglycerides
+    combine: any
+    rules:
+      - column: triglycerides
+        direction: higher_worse
+        threshold: 150
+
+  - name: hdl_cholesterol
+    combine: any
+    rules:
+      - column: hdl_cholesterol
+        direction: lower_worse
+        threshold_by_sex:
+          "1": 40
+          "2": 50
+
+  - name: blood_pressure
+    combine: any
+    rules:
+      - column: systolic_blood_pressure
+        direction: higher_worse
+        threshold: 130
+      - column: diastolic_blood_pressure
+        direction: higher_worse
+        threshold: 85
+
+  - name: glucose
+    combine: any
+    rules:
+      - column: glucose
+        direction: higher_worse
+        threshold: 100
+
+  - name: total_cholesterol
+    combine: any
+    rules:
+      - column: total_cholesterol
+        direction: higher_worse
+        threshold: 240
+
+  - name: bmi
+    combine: any
+    rules:
+      - column: bmi
+        direction: higher_worse
+        threshold: 30

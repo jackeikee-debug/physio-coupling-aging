@@ -1,0 +1,27 @@
+metadata:
+  description: Public-use survey design columns for feasibility auditing.
+  notes:
+    - Continuous NHANES uses masked variance units SDMVSTRA and SDMVPSU with MEC exam weights.
+    - NHANES III first-pass mapping uses the six-year exam weight and six-year strata/PSU variables.
+
+datasets:
+  nhanes3:
+    weight: mec_exam_weight
+    strata: sdpstra6
+    psu: sdppsu6
+  continuous_1999_2000:
+    weight: mec_exam_weight
+    strata: sdmvstra
+    psu: sdmvpsu
+  continuous_2001_2002:
+    weight: mec_exam_weight
+    strata: sdmvstra
+    psu: sdmvpsu
+  continuous_2003_2004:
+    weight: mec_exam_weight
+    strata: sdmvstra
+    psu: sdmvpsu
+  continuous_2005_2006:
+    weight: mec_exam_weight
+    strata: sdmvstra
+    psu: sdmvpsu

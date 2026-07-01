@@ -1,0 +1,35 @@
+age_strata:
+  young:
+    min_age: 20
+    max_age: 39
+    label: 20-39
+  midlife:
+    min_age: 40
+    max_age: 54
+    label: 40-54
+  late_midlife:
+    min_age: 55
+    max_age: 69
+    label: 55-69
+  older:
+    min_age: 70
+    max_age: null
+    label: 70+
+
+system_scores:
+  primary_method: zscore_aggregate
+  sensitivity_methods:
+    - mahalanobis
+    - robust_mahalanobis
+    - pca_first_component
+
+networks:
+  primary_method: partial_correlation
+  sensitivity_methods:
+    - graphical_lasso
+  regularization_alpha: 0.05
+
+survival:
+  time_column: followup_time
+  event_column: mortality_event
+  ari_standardization: zscore

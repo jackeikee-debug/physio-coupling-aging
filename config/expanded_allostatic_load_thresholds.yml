@@ -1,0 +1,78 @@
+metadata:
+  description: >
+    Expanded laboratory allostatic-load sensitivity focused on non-cardiometabolic
+    markers available in NHANES III and Continuous NHANES.
+  sex_coding:
+    "1": male
+    "2": female
+  notes:
+    - Albumin, BUN, creatinine, uric acid, WBC, and hemoglobin cutpoints are first-pass clinical/reference-range thresholds.
+    - valid_min and valid_max remove public-use missing-value sentinel codes and implausible unit mismatches before scoring.
+  sources:
+    albumin: https://www.kidney.org/news-stories/how-to-read-comprehensive-metabolic-panel
+    blood_urea_nitrogen: https://my.clevelandclinic.org/health/diagnostics/17684-blood-urea-nitrogen-bun-test
+    creatinine: https://www.mayoclinic.org/tests-procedures/creatinine-test/about/pac-20384646
+    uric_acid: https://medlineplus.gov/lab-tests/uric-acid-test/
+    white_blood_cell_count_and_hemoglobin: https://medlineplus.gov/ency/article/003642.htm
+    anemia_cutpoint_context: https://www.who.int/data/nutrition/nlis/info/anaemia
+
+components:
+  - name: albumin
+    combine: any
+    rules:
+      - column: albumin
+        direction: lower_worse
+        threshold: 3.5
+        valid_min: 0
+        valid_max: 10
+
+  - name: creatinine
+    combine: any
+    rules:
+      - column: creatinine
+        direction: higher_worse
+        threshold_by_sex:
+          "1": 1.35
+          "2": 1.04
+        valid_min: 0
+        valid_max: 20
+
+  - name: blood_urea_nitrogen
+    combine: any
+    rules:
+      - column: blood_urea_nitrogen
+        direction: higher_worse
+        threshold: 20
+        valid_min: 0
+        valid_max: 150
+
+  - name: uric_acid
+    combine: any
+    rules:
+      - column: uric_acid
+        direction: higher_worse
+        threshold_by_sex:
+          "1": 7
+          "2": 6
+        valid_min: 0
+        valid_max: 25
+
+  - name: white_blood_cell_count
+    combine: any
+    rules:
+      - column: white_blood_cell_count
+        direction: higher_worse
+        threshold: 11
+        valid_min: 0
+        valid_max: 100
+
+  - name: hemoglobin
+    combine: any
+    rules:
+      - column: hemoglobin
+        direction: lower_worse
+        threshold_by_sex:
+          "1": 13
+          "2": 12
+        valid_min: 0
+        valid_max: 25
